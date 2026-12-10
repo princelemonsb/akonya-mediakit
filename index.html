@@ -179,8 +179,7 @@ footer{background:var(--ink);color:#777;font-size:12px;text-align:center;padding
       <div class="reveal">
         <h4 style="margin-top:0" data-ru="Рост просмотров" data-en="Views growth">Рост просмотров</h4>
         <div class="badges js-growth"></div>
-        <p class="small" style="margin-top:28px" data-ru="Суммы по площадкам без учёта пересечений аудитории. Источник: внутренняя аналитика площадок; Telegram — публичные счётчики просмотров постов." data-en="Totals are not deduplicated. Source: platform analytics; Telegram — public post view counters.">Суммы по площадкам без учёта пересечений аудитории. Источник: внутренняя аналитика площадок; Telegram — публичные счётчики просмотров постов.</p>
-        <p class="small" style="margin-top:8px"><span data-ru="Обновлено:" data-en="Updated:">Обновлено:</span> <span class="js-updated"></span></p>
+        
       </div>
     </div>
   </div>
@@ -346,7 +345,7 @@ footer{background:var(--ink);color:#777;font-size:12px;text-align:center;padding
     document.querySelector('.js-total-f').textContent=fmt(tf);
     document.querySelector('.js-total-v').textContent=fmt(tv);
     document.querySelector('.js-year').textContent=D.updated.slice(0,4);
-    document.querySelector('.js-updated').textContent=new Date(D.updated).toLocaleDateString(lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    var U=document.querySelector('.js-updated');if(U)U.textContent=new Date(D.updated).toLocaleDateString(lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',year:'numeric'});
     document.querySelector('.js-platforms').innerHTML=D.platforms.map(function(p){
       var n=p.url?'<a href="'+p.url+'" target="_blank" rel="noopener">'+p.name+'</a>':p.name;
       return '<tr><td>'+n+'</td><td class="num">'+full(p.followers)+'</td><td class="num">'+fmt(p.views)+'</td></tr>'}).join('');
