@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aruna Kim — Media Kit</title>
-<meta name="claude:search" content="Bilingual media kit website for a Korea-based creator and voice actress, for advertisers. Shows follower and view stats for Instagram, TikTok, YouTube and Telegram, audience demographics, brand collaborations, formats, rates and contact. Dark and cream editorial layout with photos.">
+<meta name="claude:search" content="Bilingual media kit website for a Korea-based creator and voice actress, for advertisers. Shows follower and view stats for Instagram, TikTok, YouTube, Threads and Telegram, audience demographics, brand collaborations, formats, rates and contact. Dark and cream editorial layout with photos.">
 <meta name="description" content="Аруна Ким (@akonya_softbox) — креатор в Южной Корее и профессиональная актриса озвучки. Медиакит для брендов.">
 <meta property="og:title" content="Aruna Kim — Media Kit">
 <meta property="og:description" content="Korea-based creator & professional voice actress. K-Culture • K-Beauty • Entertainment">
@@ -59,7 +59,9 @@ td:first-child{font-weight:700}
 td a{text-decoration:none}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
-@media(max-width:760px){.grid2,.kpi{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+@media(max-width:1000px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid2,.grid3,.kpi{grid-template-columns:1fr}}
 .rows div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .rows b{font-variant-numeric:tabular-nums}
 .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -162,7 +164,7 @@ footer{background:var(--ink);color:#777;font-size:12px;text-align:center;padding
     <h2 class="reveal" data-ru="Ключевые цифры" data-en="Key performance">Ключевые цифры</h2>
     <div class="sub js-period"></div>
     <div class="kpi reveal">
-      <div><b class="js-total-f">—</b><span data-ru="Подписчиков" data-en="Followers">Подписчиков</span><em data-ru="4 платформы" data-en="4 platforms">4 платформы</em></div>
+      <div><b class="js-total-f">—</b><span data-ru="Подписчиков" data-en="Followers">Подписчиков</span><em data-ru="5 платформ" data-en="5 platforms">5 платформ</em></div>
       <div><b class="js-total-v">—</b><span data-ru="Просмотров" data-en="Views">Просмотров</span><em data-ru="за 28–30 дней" data-en="last 28–30 days">за 28–30 дней</em></div>
     </div>
     <table class="reveal">
@@ -171,10 +173,12 @@ footer{background:var(--ink);color:#777;font-size:12px;text-align:center;padding
     </table>
     <div class="grid2">
       <div class="reveal">
-        <h4 style="margin-top:0">Instagram · <span class="js-period"></span></h4>
+        <h4 style="margin-top:0">Instagram · <span class="js-igperiod"></span></h4>
         <div class="rows js-ig" style="margin-top:12px"></div>
         <h4>Telegram · <span class="js-period"></span></h4>
         <div class="rows js-tg" style="margin-top:12px"></div>
+        <h4>Threads · <span class="js-period"></span></h4>
+        <div class="rows js-th" style="margin-top:12px"></div>
       </div>
       <div class="reveal">
         <h4 style="margin-top:0" data-ru="Рост просмотров" data-en="Views growth">Рост просмотров</h4>
@@ -188,8 +192,8 @@ footer{background:var(--ink);color:#777;font-size:12px;text-align:center;padding
 <section id="audience" class="aud">
   <div class="wrap">
     <h2 class="reveal" data-ru="Аудитория" data-en="Audience">Аудитория</h2>
-    <div class="sub" data-ru="Instagram и TikTok" data-en="Instagram & TikTok">Instagram и TikTok</div>
-    <div class="grid2 js-aud"></div>
+    <div class="sub" data-ru="Instagram, TikTok и Threads" data-en="Instagram, TikTok & Threads">Instagram, TikTok и Threads</div>
+    <div class="grid3 js-aud"></div>
     <div class="facts js-facts reveal"></div>
   </div>
 </section>
@@ -352,10 +356,12 @@ footer{background:var(--ink);color:#777;font-size:12px;text-align:center;padding
     document.querySelectorAll('.js-f').forEach(function(e){var p=D.platforms.filter(function(x){return x.id===e.dataset.p})[0];e.textContent=p?fmt(p.followers):''});
     var ig=D.instagram,L=[[t('Зрители','Viewers'),fmt(ig.viewers)],[t('Просмотры Reels','Reels views'),fmt(ig.reels_views)],[t('Просмотры Stories','Stories views'),fmt(ig.stories_views)],[t('Взаимодействия','Interactions'),'~'+fmt(ig.interactions)],[t('Посещения профиля','Profile visits'),fmt(ig.profile_visits)],[t('Чистый прирост подписчиков','Net new followers'),'+'+full(ig.net_followers)]];
     document.querySelector('.js-ig').innerHTML=L.map(function(r){return'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+    document.querySelectorAll('.js-igperiod').forEach(function(e){e.textContent=D.instagram.period[lang]});
+    var th=D.threads;document.querySelector('.js-th').innerHTML=[[t('Публикаций','Posts'),full(th.posts)],[t('Просмотры публикаций','Post views'),fmt(th.views)],[t('Взаимодействия','Interactions'),fmt(th.interactions)]].map(function(r){return'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     var tg=D.telegram;document.querySelector('.js-tg').innerHTML=[[t('Публикаций','Posts'),full(tg.posts)],[t('Просмотров всего','Total views'),fmt(tg.views)],[t('Средний охват поста','Avg. views per post'),fmt(tg.avg_views)],['ERR',tg.err+'%']].map(function(r){return'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     document.querySelector('.js-growth').innerHTML='<span class="badge">Instagram <i>+'+D.growth.instagram_views+'%</i></span><span class="badge">TikTok <i>+'+D.growth.tiktok_views+'%</i></span>';
     var A=D.audience;
-    document.querySelector('.js-aud').innerHTML=['instagram','tiktok'].map(function(k){var a=A[k];
+    document.querySelector('.js-aud').innerHTML=['instagram','tiktok','threads'].map(function(k){var a=A[k];
       var ages=Object.keys(a.age).map(function(g){return bar(g,a.age[g])}).join('');
       var cs=a.countries.map(function(c){return bar(lang==='en'?c[1]:c[0],c[2])}).join('');
       return '<div class="reveal in"><div class="box"><small>'+k.toUpperCase()+'</small><b>'+a.female+'%</b>'+t('женщины','female')+'</div><h4>'+t('Возраст','Age')+'</h4>'+ages+'<h4>'+t('Топ стран','Top countries')+'</h4>'+cs+'</div>'}).join('');
