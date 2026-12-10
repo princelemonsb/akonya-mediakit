@@ -1,2 +1,7 @@
 # akonya-mediakit
-Aruna Kim (akonya_softbox) media kit website
+
+Сайт-медиакит Аруны Ким (@akonya_softbox) для рекламодателей.
+
+- `index.html` — страница (RU/EN).
+- `data.js` — все цифры статистики. Обновляется раз в месяц.
+- `img/` — фото из PDF-медиакита.
